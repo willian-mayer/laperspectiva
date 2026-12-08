@@ -1,0 +1,39 @@
+// Configuración de AWS Amplify (Gen 3) para La Perspectiva.
+// Este archivo se sube a GitHub junto con el código.
+{
+  "name": "laperspectiva",
+  "env": {
+    "production": {
+      "backend": {
+        "auth": {
+          "appName": "La Perspectiva",
+          "emailAndPassword": { "enabled": true, "minPasswordLength": 8 },
+          "platform": { "hostedUi": { "enabled": true } }
+        }
+      }
+    },
+    "preview": {
+      "backend": {
+        "auth": {
+          "appName": "La Perspectiva (preview)",
+          "emailAndPassword": { "enabled": true, "minPasswordLength": 8 },
+          "platform": { "hostedUi": { "enabled": true } }
+        }
+      }
+    }
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  // Configuración para desarrollo local (aws amplifygen3 local run).
+  "backend": {
+    "auth": {
+      "appName": "La Perspectiva (local)",
+      "emailAndPassword": { "enabled": true, "minPasswordLength": 8 },
+      "platform": { "hostedUi": { "enabled": true } },
+      "trustedOrigins": ["http://localhost:3000"]
+    }
+  }
+}
