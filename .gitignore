@@ -41,3 +41,5 @@ next-env.d.ts
 .secrets/
 /amplify.local.json
 /.local-media/
+
+AWSCLIV2.pkg
